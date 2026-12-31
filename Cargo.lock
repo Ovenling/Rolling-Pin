@@ -2803,7 +2803,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-io",
  "async-signal",
@@ -2854,7 +2854,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-app"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libloading",
  "rolling-pin",
@@ -2862,7 +2862,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ovenling-crossplatform",
  "ovenling-hotkeys",
@@ -2875,7 +2875,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-image"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "cc",
  "image",
@@ -2888,7 +2888,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-menu"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "egui",
  "ovenling-ui",
@@ -2897,7 +2897,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "crc32fast",
  "memmap2",
@@ -2909,7 +2909,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-shared-memory"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "memmap2",
  "rustix 1.1.4",
@@ -2917,7 +2917,7 @@ dependencies = [
 
 [[package]]
 name = "rolling-pin-windows"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "egui",
  "ovenling-hotkeys",
