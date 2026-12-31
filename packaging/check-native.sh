@@ -4,7 +4,7 @@ set -euo pipefail
 source packaging/native-target.sh
 package="$output/$filename"
 test -s "$package"
-checks=(desktop-file-utils file findutils python3)
+checks=(desktop-file-utils diffutils file findutils python3)
 if [[ $format == deb ]]; then
     apt-get update
     # Minimal Ubuntu images exclude the example configuration checked below.

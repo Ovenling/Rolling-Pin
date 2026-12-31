@@ -1,6 +1,6 @@
 # Rolling Pin releases
 
-GitHub Releases provides the x86-64 packages for Debian 13, Ubuntu 26.04, Fedora 44 and Fedora 45.
+GitHub Releases provides the x86-64 packages for Debian 13, Ubuntu 26.04 and Fedora 44.
 Use the package that matches your distribution and release. For a downloaded DEB,
 run `sudo apt install ./<file>.deb` with the actual filename. For an RPM, use
 `sudo dnf install ./<file>.rpm`. The release manifest identifies each target,
@@ -65,8 +65,9 @@ when you update these libraries.
 
 The release workflow checks the three executables' architecture, Windows
 subsystems and DLL imports. It also checks the private `rolling_pin_app.dll`
-entry points and includes the DLL’s dependencies in the Windows import check. A fresh Windows runner checks the installer digest
-and runs [the installation test](../packaging/windows/check-installer.ps1).
+entry points. Assembly verifies the installer checksum.
+
+Run [the installation test](../packaging/windows/check-installer.ps1) manually.
 It opens PNG and 10-bit AVIF files, tests system fonts and embedded AVIF
 inside SVGs, checks the decoder notices, shortcuts and browser registration, verifies
 that a running session blocks replacement, reinstalls the candidate over a
@@ -115,7 +116,7 @@ in both directions and checks its DPI, physical bounds and displayed colors
 before and after zoom, reset and keyboard movement. It leaves the display
 configuration unchanged.
 
-Assembly requires the verified installer, its digest, version and source
+Assembly requires the installer, its digest, version and source
 commit. The final publisher verifies the installer against both the release
 manifest and `SHA256SUMS` before GitHub locks the release.
 
