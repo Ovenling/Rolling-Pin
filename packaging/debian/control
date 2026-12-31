@@ -1,0 +1,18 @@
+Source: rolling-pin
+Section: graphics
+Priority: optional
+Maintainer: Yan Li <Yusyuriv@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13), pkg-config, python3, libavif-dev (>= 1.2),
+ libwayland-dev, libxkbcommon-dev
+Rules-Requires-Root: no
+Homepage: https://ovenl.ing/rolling-pin/
+
+Package: rolling-pin
+Architecture: amd64
+Depends: ${shlibs:Depends}, ${misc:Depends}, wl-clipboard, libwayland-client0,
+ libxkbcommon0, libxkbcommon-x11-0, libx11-6, libx11-xcb1, libxcb1,
+ libxcursor1, libxi6, libxrandr2, libxrender1, libxfixes3, fonts-dejavu-core
+Recommends: libvulkan1
+Description: floating image pins for X11 and Wayland
+ Pin images from files, standard input or the clipboard. Includes an optional
+ GNOME Shell extension and a native messaging host for Firefox and Chrome.

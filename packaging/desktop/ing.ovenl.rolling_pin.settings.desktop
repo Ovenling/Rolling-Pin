@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Rolling Pin Settings
+Comment=Configure global shortcuts for image pins
+Exec=rolling-pin settings
+Icon=ing.ovenl.rolling_pin
+Terminal=false
+Categories=Settings;

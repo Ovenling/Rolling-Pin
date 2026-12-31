@@ -1,0 +1,18 @@
+/target
+/result
+/result-browser/
+
+# Python test caches, including caches left under pre-rename crate paths.
+__pycache__/
+
+# Standalone development environment state.
+/.devenv/
+/devenv.local.nix
+/devenv.local.yaml
+
+# Local verification outputs
+/docs/verification/
+
+# Local development files
+/.codex/
+/.agents/

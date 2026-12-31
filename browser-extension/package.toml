@@ -1,0 +1,8 @@
+slug = "pin-with-rolling-pin"
+name = "Pin with Rolling Pin"
+description = "Pin an image from your browser on your desktop."
+permissions = ["nativeMessaging", "activeTab", "scripting"]
+files = ["background.mjs", "image.mjs", "toast.mjs"]
+icon_sizes = [16, 32, 64]
+icon_file = "rolling-pin-{size}.png"
+icon_source = "browser-extension/extension/icons/rolling-pin-{size}.png"

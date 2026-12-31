@@ -1,0 +1,70 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/rolling-pin",
+  "crates/rolling-pin-menu",
+  "crates/rolling-pin-app",
+  "crates/rolling-pin-core",
+  "crates/rolling-pin-image",
+  "crates/rolling-pin-render",
+  "crates/rolling-pin-shared-memory",
+  "crates/rolling-pin-windows",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+
+[workspace.dependencies]
+ovenling-windows = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-crossplatform = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-wayland = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-x11 = { git = "https://github.com/Ovenling/ovenling-crossplatform", rev = "1ccfcadf7a7da1317c8a8bf109ac231cf66e011c" }
+ovenling-hotkeys = { git = "https://github.com/Ovenling/ovenling-hotkeys", rev = "b6ff4d7caf80a61c8f5fcc870fb89a9bf6d83372", default-features = false }
+ovenling-shortcut-editor = { git = "https://github.com/Ovenling/ovenling-hotkeys", rev = "b6ff4d7caf80a61c8f5fcc870fb89a9bf6d83372" }
+ovenling-tray = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473" }
+ovenling-ui = { git = "https://github.com/Ovenling/ovenling-ui", rev = "2306c9b9c40fcc01250957ca27e998cb21bf7473" }
+egui = { version = "=0.37.0", default-features = false }
+memmap2 = "0.9.11"
+png = "0.18.1"
+rustix = { version = "1.1.4", features = ["fs", "net", "process", "rand"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+thiserror = "2.0.20"
+toml = "0.9.12"
+uuid = { version = "1.23.1", features = ["serde", "v4"] }
+wayland-client = "0.31.15"
+wayland-protocols = { version = "0.32.13", features = ["client", "staging"] }
+wayland-protocols-wlr = { version = "0.3.12", features = ["client"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "deny", priority = -1 }
+unused_lifetimes = "deny"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+too_many_lines = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+# Reduce resident library code while keeping the workspace's render loops
+# at the normal release optimization level.
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.dev]
+debug = 1
+
+[profile.dev.package."*"]
+debug = 0

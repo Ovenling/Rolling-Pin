@@ -1,0 +1,86 @@
+[package]
+name = "rolling-pin"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.95"
+license.workspace = true
+
+[features]
+default = []
+visual-tests = ["ovenling-ui/visual-tests"]
+gnome = []
+
+[dependencies]
+base64 = "0.23.1"
+png.workspace = true
+ovenling-ui.workspace = true
+ovenling-hotkeys = { workspace = true, features = ["native"] }
+ovenling-shortcut-editor.workspace = true
+toml_edit = "0.25"
+egui.workspace = true
+rolling-pin-menu = { path = "../rolling-pin-menu" }
+egui-winit = { version = "=0.37.0", default-features = false, features = ["wayland", "x11", "links", "arboard", "smithay-clipboard", "accesskit"] }
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06", "wayland", "x11"] }
+softbuffer = { version = "0.4.8", default-features = false, features = ["wayland","x11","x11-dlopen"] }
+bytemuck = "1"
+rolling-pin-core = { path = "../rolling-pin-core" }
+data-url = "0.3.2"
+roxmltree = "0.21.1"
+serde.workspace = true
+serde_json.workspace = true
+tempfile = "3.27.0"
+thiserror.workspace = true
+toml.workspace = true
+uuid.workspace = true
+ureq = { version = "3.6.0", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+rustls = { version = "0.23.48", default-features = false, features = ["ring", "std", "tls12"] }
+url = "2.5.8"
+
+[dev-dependencies]
+rcgen = { version = "0.13.2", default-features = false, features = ["ring"] }
+
+[target.'cfg(windows)'.dependencies]
+egui-winit = { version = "=0.37.0", default-features = false, features = ["links", "arboard", "accesskit"] }
+rolling-pin-windows = { path = "../rolling-pin-windows" }
+windows-sys = { version = "0.61.2", features = ["Win32_System_Threading", "Win32_Storage_FileSystem"] }
+
+[target.'cfg(not(windows))'.dependencies]
+ovenling-tray.workspace = true
+async-io = "2.6.0"
+async-signal = "0.2.14"
+futures-core = "0.3.32"
+futures-lite = "2.6.1"
+zbus = "5.15.0"
+rolling-pin-render = { path = "../rolling-pin-render" }
+ovenling-wayland.workspace = true
+ovenling-crossplatform = { workspace = true, features = ["clipboard", "logind"] }
+rolling-pin-image = { path = "../rolling-pin-image" }
+rustix = { workspace = true, features = ["event", "pipe", "time"] }
+smithay-client-toolkit = { version = "0.21.1", default-features = false, features = ["xkbcommon"] }
+wayland-client = { workspace = true, features = ["system"] }
+wayland-protocols.workspace = true
+
+[target.'cfg(not(windows))'.dev-dependencies]
+zbus = { version = "5.19.0", features = ["bus-impl"] }
+
+# Match workspace lints, with a single audited exception for Vulkan WSI
+# native handles in pins/gpu/native.rs.
+[lints.rust]
+unsafe_code = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "deny", priority = -1 }
+unused_lifetimes = "deny"
+unused_qualifications = "warn"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+too_many_lines = "allow"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ovenling-x11.workspace = true
+x11rb = { version = "0.13.2", features = ["dl-libxcb"] }
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "vulkan", "wgsl"] }
+pollster = "1.0.3"

@@ -1,0 +1,14 @@
+[package]
+name = "rolling-pin-menu"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.95"
+license.workspace = true
+
+[dependencies]
+egui.workspace = true
+ovenling-ui.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "rolling-pin-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+
+[dependencies]
+rolling-pin-core = { path = "../rolling-pin-core" }
+rolling-pin-shared-memory = { path = "../rolling-pin-shared-memory" }
+memmap2.workspace = true
+thiserror.workspace = true
+crc32fast = "1.5.0"
+png.workspace = true
+
+[lints]
+workspace = true

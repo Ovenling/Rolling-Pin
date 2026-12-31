@@ -1,0 +1,18 @@
+{
+  "app": "rolling-pin",
+  "native": [
+    "debian13",
+    "ubuntu2604",
+    "fedora44",
+    "fedora45"
+  ],
+  "nixPackages": [
+    "rolling-pin",
+    "rolling-pin-gnome",
+    "gnome-shell-extension-rolling-pin"
+  ],
+  "browserUpdates": {
+    "firefox": false,
+    "chrome": false
+  }
+}

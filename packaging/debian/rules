@@ -1,0 +1,19 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	cargo build --frozen --release --workspace --bins --lib --features rolling-pin/gnome
+
+override_dh_auto_test:
+	cargo test --frozen --release -p rolling-pin-core
+
+override_dh_auto_install:
+	bash packaging/install-native.sh "$(CURDIR)/debian/rolling-pin" /usr/lib
+
+# The package owns the graphical-session.target.wants link.
+override_dh_installsystemduser:
+	dh_installsystemduser --no-enable
+
+override_dh_compress:
+	dh_compress -XTHIRD-PARTY-NOTICES.txt

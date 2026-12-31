@@ -1,0 +1,9 @@
+{
+  "uuid": "ing.ovenl.rolling_pin",
+  "name": "Rolling Pin",
+  "description": "Native Wayland placement for the optional Rolling Pin GNOME build.",
+  "shell-version": ["50"],
+  "session-modes": ["user", "unlock-dialog"],
+  "version": 1,
+  "url": "https://ovenl.ing"
+}

@@ -1,0 +1,26 @@
+schema_version = 1
+
+[pin]
+default_opacity = 1.0
+minimum_opacity = 0.10
+minimum_scale = 0.10
+maximum_scale = 8.0
+wheel_factor = 1.10
+maximum_count = 20
+
+[save]
+directory = "xdg-pictures:Rolling Pin/{year}/{month}/{day}"
+filename = "Pin_{date}_{time}.png"
+create_directory = true
+file_mode = "0600"
+
+[limits]
+maximum_image_megapixels = 128
+maximum_image_dimension = 65535
+maximum_image_memory_mib = 1024
+
+# Optional on Windows, X11 and Wayland desktops offering xx-hotkey-v1.
+# [global_shortcuts]
+# pin_clipboard = ["Ctrl+Alt+F8"]
+# toggle_visibility = ["Ctrl+Alt+F9"]
+# restore_interaction = ["Ctrl+Alt+F10"]

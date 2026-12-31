@@ -1,0 +1,31 @@
+[package]
+name = "rolling-pin-app"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.95"
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rolling-pin = { path = "../rolling-pin" }
+
+[target.'cfg(unix)'.dependencies]
+libloading = "0.8.9"
+
+[lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[[bin]]
+name = "rolling-pin"
+path = "src/rolling-pin.rs"
+
+[[bin]]
+name = "rolling-pind"
+path = "src/rolling-pind.rs"
+
+[[bin]]
+name = "rolling-pin-browser-host"
+path = "src/rolling-pin-browser-host.rs"

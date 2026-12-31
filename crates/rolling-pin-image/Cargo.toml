@@ -1,0 +1,22 @@
+[package]
+name = "rolling-pin-image"
+version.workspace = true
+edition.workspace = true
+rust-version = "1.89"
+license.workspace = true
+
+[dependencies]
+image = { version = "0.25.10", default-features = false, features = [
+    "png", "jpeg", "gif", "bmp", "tiff", "ico", "webp", "pnm", "tga", "qoi",
+] }
+jxl = "0.8.0"
+moxcms = "0.8.1"
+png.workspace = true
+resvg = { version = "0.48.1", default-features = false, features = ["text", "system-fonts", "raster-images"] }
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+
+[lints.rust]
+unsafe_code = "deny"
