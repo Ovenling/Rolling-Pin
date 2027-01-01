@@ -129,6 +129,8 @@ class WindowsRelease(unittest.TestCase):
         release.assemble(self.source, self.output, sbom)
         manifest = json.loads((self.output / "release-manifest.json").read_text())
         self.assertEqual(manifest["windows"], self.metadata)
+        self.assertNotIn("source", manifest)
+        self.assertFalse((self.output / f'{self.settings["app"]}-{self.version}-source.tar.gz').exists())
         os.environ["RELEASE_SHA256"] = release.digest(self.output / "SHA256SUMS")
         # The publish job restores ZIPs while reusing the verified installer.
         for name in release.browser_zip_names().values():

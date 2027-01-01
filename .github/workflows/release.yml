@@ -273,7 +273,7 @@ jobs:
         run: python3 tests/release_windows.py
       - name: Test browser store safeguards offline
         run: python3 packaging/browser/test_publish.py
-      - name: Assemble source, packages, browser ZIPs and manifest
+      - name: Assemble packages, browser ZIPs and manifest
         id: bundle
         run: |
           python3 packaging/release.py assemble "$RUNNER_TEMP/release-inputs" \

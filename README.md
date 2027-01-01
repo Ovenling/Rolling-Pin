@@ -7,7 +7,7 @@
 > This project is still in early development. Bugs, incomplete features, and
 > breaking changes are likely before 1.0.
 
-[Release downloads](docs/releases.md) · [Windows](#windows-11-x64) · [Nix installation](#nixos-and-home-manager)
+[Release downloads](docs/releases.md) · [Windows](#windows-11-x64) · [NixOS](#install-on-nixos)
 
 Independent floating image pins for Windows, X11 and Wayland, extracted from Cookie Cutter.
 Rolling Pin has no screenshot capture,
@@ -216,6 +216,66 @@ registration with the extension ID.
 Right-click an image and choose **Pin image with Rolling Pin** to open it as a
 desktop pin. The add-on shows the result on the page. It uses the same image
 formats, placement, and limits as the CLI. See [browser setup and troubleshooting](browser-extension/README.md).
+
+## Install on NixOS
+
+These steps assume an existing NixOS flake. While the repository is private,
+Nix needs GitHub read access to `Ovenling/Rolling-Pin` even when using Cachix.
+
+**Without Cachix**, go straight to the installation steps below. Nix uses
+your configured caches and builds any missing packages locally.
+
+**With Cachix**, [enable the Ovenling cache](#enable-cachix-on-nixos) first.
+Then follow the same steps. On x86-64 Linux, Nix can download a matching
+build. Keep the app’s pinned inputs to maximize cache hits.
+
+Add this input at the top level of your system’s `flake.nix`.
+
+```nix
+inputs.rolling-pin.url = "github:Ovenling/Rolling-Pin/v0.1.2";
+```
+
+Bind the inputs in your existing `outputs` function with
+`outputs = inputs@{ nixpkgs, ... }: ...`. Add the following entries to
+your host’s `nixpkgs.lib.nixosSystem` module list, keeping your other modules.
+
+```nix
+modules = [
+  ./configuration.nix
+  inputs.rolling-pin.nixosModules.default
+  { services.rolling-pin.enable = true; }
+];
+```
+
+From the flake directory, replace `HOST` with the name under
+`nixosConfigurations` and apply the configuration.
+
+```sh
+sudo nixos-rebuild switch --flake .#HOST
+```
+
+Keep the updated `flake.lock`. Run `rolling-pin image.png` with a local image.
+
+### Enable Cachix on NixOS
+
+This optional step trusts Ovenling’s signing key system-wide. Do it once
+for all Ovenling apps. Add these settings inside `configuration.nix`,
+appending to existing lists if present. The cache is public and needs no token.
+
+```nix
+nix.settings.substituters = [ "https://ovenling.cachix.org" ];
+nix.settings.trusted-public-keys = [
+  "ovenling.cachix.org-1:vqCffyVwImYT90BabnmfjphNsqCeiFj7KHYtrf/by10="
+];
+```
+
+Before adding the app, rebuild with your host name and check that both
+the URL and the signing key appear in the output.
+
+```sh
+sudo nixos-rebuild switch --flake .#HOST
+grep -F ovenling.cachix.org /etc/nix/nix.conf
+```
 
 ## NixOS and Home Manager
 
