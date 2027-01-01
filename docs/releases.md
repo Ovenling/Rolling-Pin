@@ -75,7 +75,7 @@ stale version entry and uninstalls it. Use a disposable Windows account for
 this test. With the source checkout and installer available, run the following command.
 
 ```powershell
-$version = '0.1.1'  # Set this to the installer version.
+$version = '0.1.2'  # Set this to the installer version.
 .\packaging\windows\check-installer.ps1 -Version $version -Installer ".\Rolling-Pin-$version-x64-setup.exe"
 ```
 

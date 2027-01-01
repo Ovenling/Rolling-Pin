@@ -116,11 +116,18 @@
                 gnome=${self.packages.${system}.rolling-pin-gnome}
                 test ! -e "$base/share/gnome-shell/extensions"
                 test -f "$gnome/share/gnome-shell/extensions/ing.ovenl.rolling_pin/metadata.json"
-                if strings "$base/bin/.rolling-pind-wrapped" | grep -F 'ing.ovenl.rolling_pin.bridge1' > /dev/null; then
-                  echo 'GNOME bridge code leaked into the default daemon' >&2
+                # rolling-pind loads the implementation from the private application library.
+                bridge=ing.ovenl.rolling_pin.bridge1
+                strings "$base/lib/librolling_pin_app.so" > base-strings
+                strings "$gnome/lib/librolling_pin_app.so" > gnome-strings
+                if grep -Fq "$bridge" base-strings; then
+                  echo 'GNOME bridge code leaked into the default application library' >&2
                   exit 1
                 fi
-                strings "$gnome/bin/.rolling-pind-wrapped" | grep -F 'ing.ovenl.rolling_pin.bridge1' > /dev/null
+                if ! grep -Fq "$bridge" gnome-strings; then
+                  echo 'GNOME bridge missing from the GNOME application library' >&2
+                  exit 1
+                fi
                 mkdir "$out"
               '';
         }
