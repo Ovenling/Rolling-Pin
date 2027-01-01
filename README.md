@@ -13,6 +13,8 @@ Independent floating image pins for Windows, X11 and Wayland, extracted from Coo
 Rolling Pin has no screenshot capture,
 annotation editor, Pantry integration, or dependency on the Cookie Cutter checkout.
 
+![A landscape image pinned above a file manager window with Rolling Pin](docs/images/screenshot.webp)
+
 Pins are ephemeral. They last until closed, the daemon exits, or the desktop
 session ends.
 
